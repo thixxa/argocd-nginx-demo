@@ -1,12 +1,469 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An independent practical handbook for learning Argo CD and GitOps with Kubernetes."><title>Argo CD & GitOps Handbook | Thisanda</title><style>
-:root{color-scheme:dark;--bg:#101722;--panel:#182435;--text:#e6edf6;--muted:#aebed0;--line:#344357;--accent:#6ee7e0;--orange:#ffac72}*{box-sizing:border-box}body.light{color-scheme:light;--bg:#f5f8fc;--panel:#fff;--text:#182638;--muted:#465b73;--line:#cbd6e4;--accent:#006d70;--orange:#a44800}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,sans-serif}a{color:var(--accent)}button,input{font:inherit}button{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);padding:.45rem .75rem;cursor:pointer}button:hover,a:hover{color:var(--orange)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}header{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding:.6rem 1rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}header strong{margin-right:auto}#progress{height:3px;background:var(--accent);position:absolute;bottom:0;left:0;width:0}#search{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.4rem;width:min(240px,100%)}.layout{display:grid;grid-template-columns:255px minmax(0,1fr);max-width:1450px;margin:auto}aside{position:sticky;top:65px;align-self:start;max-height:calc(100vh - 70px);overflow:auto;padding:1.2rem;border-right:1px solid var(--line)}aside a{display:block;text-decoration:none;color:var(--muted);font-size:.88rem;padding:.34rem 0}main{min-width:0;padding:clamp(1rem,4vw,3.5rem);max-width:1050px}.hero{padding:2rem 0 2.5rem;border-bottom:1px solid var(--line)}.eyebrow{letter-spacing:.14em;color:var(--orange);font-weight:700;font-size:.8rem}h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.08;margin:.7rem 0}h2{font-size:1.65rem;line-height:1.3;color:var(--accent)}h3{line-height:1.3}section{padding:1.7rem 0;border-bottom:1px solid var(--line);scroll-margin-top:100px}p,li,dd{color:var(--muted)}dt{font-weight:700;margin-top:.7rem}dd{margin-left:0}.cards,.flow{display:flex;gap:.7rem;flex-wrap:wrap;align-items:stretch}.cards article,.flow div,.lab,.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem}.cards article{flex:1 1 145px}.cards strong{display:block;font-size:1.4rem;color:var(--accent)}.flow div{flex:1 1 110px;text-align:center}.flow span{align-self:center;color:var(--orange)}small{color:var(--muted)}pre{background:#0a111b;color:#e2edf8;padding:1rem;overflow:auto;border:1px solid #344357;border-radius:10px;position:relative;font-size:.85rem;line-height:1.6}pre button{display:block;margin:0 0 .6rem auto;background:#26364b;color:#fff;font-size:.75rem}code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}pre code{overflow-wrap:normal}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:.6rem;text-align:left;vertical-align:top}th{background:var(--panel)}.status{display:flex;gap:.5rem;flex-wrap:wrap}.status span{color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:.2rem .7rem}.lab label{display:block;margin:.5rem 0}.lab input[type=number]{width:75px;padding:.25rem}.actions{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0}details{border-bottom:1px solid var(--line);padding:.7rem 0}summary{cursor:pointer;font-weight:600}footer{padding:2rem 0;color:var(--muted)}[hidden]{display:none!important}@media(max-width:760px){.layout{display:block}aside{position:static;max-height:210px;border-right:0;border-bottom:1px solid var(--line)}header{position:static}section{scroll-margin-top:15px}.flow span{display:none}main{padding:1rem}}
-</style></head><body><header><strong>GITOPS / HANDBOOK</strong><input id="search" type="search" placeholder="Search handbook…" aria-label="Search handbook"><button id="theme">Light mode</button><div id="progress" aria-hidden="true"></div></header><div class="layout"><aside aria-label="Contents"><b>CONTENTS</b><a href="#intro">01 / What is Argo CD?</a><a href="#gitops">02 / GitOps fundamentals</a><a href="#architecture">03 / Architecture</a><a href="#setup">04 / Local lab setup</a><a href="#application">05 / First application</a><a href="#dashboard">06 / Dashboard field guide</a><a href="#sync">07 / Sync policies</a><a href="#sim">08 / Interactive reconciliation lab</a><a href="#prune">09 / Self-heal and pruning labs</a><a href="#rollback">10 / Rollback and recovery</a><a href="#troubleshoot">11 / Real troubleshooting case</a><a href="#declarative">12 / Declarative Applications</a><a href="#intermediate">13 / Next-level concepts</a><a href="#cicd">14 / CI/CD integration</a><a href="#production">15 / Production practices</a><a href="#questions">16 / Interview &amp; revision questions</a><a href="#references">17 / Further reading</a></aside><main><div class="hero"><div class="eyebrow">INDEPENDENT DEVOPS LEARNING RESOURCE</div><h1>Argo CD &amp;<br>GitOps Handbook</h1><p>From fundamentals to practical Kubernetes delivery. Learn the concepts, explore the dashboard and practise real deployment scenarios.</p><p>By <strong>Thisanda</strong> · <a href="https://github.com/thixxa/argocd-nginx-demo">GitHub lab ↗</a></p></div><p id="empty" hidden>No sections match your search.</p><section id="intro"><h2>01 / What is Argo CD?</h2><p>Argo CD is an open-source, declarative GitOps continuous delivery tool for Kubernetes. It continuously compares the desired application configuration in Git with the resources running in a cluster and can synchronise the differences.</p><div class="cards"><article><h3>Git</h3><p>Defines what should run.</p></article><article><h3>Argo CD</h3><p>Reconciles the desired state.</p></article><article><h3>Kubernetes</h3><p>Runs the workloads.</p></article></div><p>Argo CD does not compile code, run your CI tests or build container images. It complements CI tools such as GitHub Actions and Jenkins.</p></section><section id="gitops"><h2>02 / GitOps fundamentals</h2><p>GitOps is an operating model for managing systems through declarative, versioned desired state that software agents automatically pull and continuously reconcile.</p><dl><dt>Desired state</dt><dd>The configuration declared in Git.</dd><dt>Live state</dt><dd>The resources actually present in Kubernetes.</dd><dt>Configuration drift</dt><dd>A difference between desired and live state.</dd><dt>Reconciliation</dt><dd>Comparing states and, according to policy, correcting differences.</dd></dl><p>Benefits include repeatability, reviewable changes, auditability and reduced manual deployment work. GitOps is a methodology; Argo CD and Flux are tools that implement it.</p></section><section id="architecture"><h2>03 / Architecture</h2><div class="flow"><div>Developer<br><small>Commit manifests</small></div><span aria-hidden="true">→</span><div>Git repository<br><small>Desired state</small></div><span aria-hidden="true">→</span><div>Argo CD<br><small>Pull &amp; reconcile</small></div><span aria-hidden="true">→</span><div>Kubernetes<br><small>Live resources</small></div></div><p>Argo CD also reads live state from Kubernetes continuously. The diagram illustrates configuration flow, not the direction of every network request.</p><dl><dt>API server</dt><dd>Web UI, CLI and API access.</dd><dt>Repository server</dt><dd>Fetches source content and generates manifests.</dd><dt>Application controller</dt><dd>Compares live and desired state and coordinates sync.</dd><dt>ApplicationSet controller</dt><dd>Generates Applications from templates and generators.</dd><dt>Redis</dt><dd>Caching.</dd><dt>Dex</dt><dd>Optional identity integration.</dd><dt>Notifications controller</dt><dd>Application event notifications.</dd></dl></section><section id="setup"><h2>04 / Local lab setup</h2><p>Prerequisites: Linux, Docker, Minikube, kubectl, Git and internet access. These commands target a disposable local lab, not production.</p><pre><code>minikube start --driver=docker
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An independent practical handbook for learning Argo CD and GitOps with Kubernetes.">
+  <title>Argo CD & GitOps Handbook | Thisanda</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101722;
+      --panel: #182435;
+      --text: #e6edf6;
+      --muted: #aebed0;
+      --line: #344357;
+      --accent: #6ee7e0;
+      --orange: #ffac72
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body.light {
+      color-scheme: light;
+      --bg: #f5f8fc;
+      --panel: #fff;
+      --text: #182638;
+      --muted: #465b73;
+      --line: #cbd6e4;
+      --accent: #006d70;
+      --orange: #a44800
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.7 system-ui, sans-serif
+    }
+
+    a {
+      color: var(--accent)
+    }
+
+    button,
+    input {
+      font: inherit
+    }
+
+    button {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--text);
+      padding: .45rem .75rem;
+      cursor: pointer
+    }
+
+    button:hover,
+    a:hover {
+      color: var(--orange)
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: .6rem 1rem;
+      display: flex;
+      gap: .7rem;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    header strong {
+      margin-right: auto
+    }
+
+    #progress {
+      height: 3px;
+      background: var(--accent);
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0
+    }
+
+    #search {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .4rem;
+      width: min(240px, 100%)
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 255px minmax(0, 1fr);
+      max-width: 1450px;
+      margin: auto
+    }
+
+    aside {
+      position: sticky;
+      top: 65px;
+      align-self: start;
+      max-height: calc(100vh - 70px);
+      overflow: auto;
+      padding: 1.2rem;
+      border-right: 1px solid var(--line)
+    }
+
+    aside a {
+      display: block;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .88rem;
+      padding: .34rem 0
+    }
+
+    main {
+      min-width: 0;
+      padding: clamp(1rem, 4vw, 3.5rem);
+      max-width: 1050px
+    }
+
+    .hero {
+      padding: 2rem 0 2.5rem;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .eyebrow {
+      letter-spacing: .14em;
+      color: var(--orange);
+      font-weight: 700;
+      font-size: .8rem
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 4rem);
+      line-height: 1.08;
+      margin: .7rem 0
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      line-height: 1.3;
+      color: var(--accent)
+    }
+
+    h3 {
+      line-height: 1.3
+    }
+
+    section {
+      padding: 1.7rem 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 100px
+    }
+
+    p,
+    li,
+    dd {
+      color: var(--muted)
+    }
+
+    dt {
+      font-weight: 700;
+      margin-top: .7rem
+    }
+
+    dd {
+      margin-left: 0
+    }
+
+    .cards,
+    .flow {
+      display: flex;
+      gap: .7rem;
+      flex-wrap: wrap;
+      align-items: stretch
+    }
+
+    .cards article,
+    .flow div,
+    .lab,
+    .note {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem
+    }
+
+    .cards article {
+      flex: 1 1 145px
+    }
+
+    .cards strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--accent)
+    }
+
+    .flow div {
+      flex: 1 1 110px;
+      text-align: center
+    }
+
+    .flow span {
+      align-self: center;
+      color: var(--orange)
+    }
+
+    small {
+      color: var(--muted)
+    }
+
+    pre {
+      background: #0a111b;
+      color: #e2edf8;
+      padding: 1rem;
+      overflow: auto;
+      border: 1px solid #344357;
+      border-radius: 10px;
+      position: relative;
+      font-size: .85rem;
+      line-height: 1.6
+    }
+
+    pre button {
+      display: block;
+      margin: 0 0 .6rem auto;
+      background: #26364b;
+      color: #fff;
+      font-size: .75rem
+    }
+
+    code {
+      font-family: ui-monospace, monospace;
+      overflow-wrap: anywhere
+    }
+
+    pre code {
+      overflow-wrap: normal
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    td,
+    th {
+      border-bottom: 1px solid var(--line);
+      padding: .6rem;
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      background: var(--panel)
+    }
+
+    .status {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap
+    }
+
+    .status span {
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: .2rem .7rem
+    }
+
+    .lab label {
+      display: block;
+      margin: .5rem 0
+    }
+
+    .lab input[type=number] {
+      width: 75px;
+      padding: .25rem
+    }
+
+    .actions {
+      display: flex;
+      gap: .4rem;
+      flex-wrap: wrap;
+      margin: 1rem 0
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: .7rem 0
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600
+    }
+
+    footer {
+      padding: 2rem 0;
+      color: var(--muted)
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    @media(max-width:760px) {
+      .layout {
+        display: block
+      }
+
+      aside {
+        position: static;
+        max-height: 210px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line)
+      }
+
+      header {
+        position: static
+      }
+
+      section {
+        scroll-margin-top: 15px
+      }
+
+      .flow span {
+        display: none
+      }
+
+      main {
+        padding: 1rem
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header><strong>GITOPS / HANDBOOK</strong><input id="search" type="search" placeholder="Search handbook…"
+      aria-label="Search handbook"><button id="theme">Light mode</button>
+    <div id="progress" aria-hidden="true"></div>
+  </header>
+  <div class="layout">
+    <aside aria-label="Contents"><b>CONTENTS</b><a href="#intro">01 / What is Argo CD?</a><a href="#gitops">02 / GitOps
+        fundamentals</a><a href="#architecture">03 / Architecture</a><a href="#setup">04 / Local lab setup</a><a
+        href="#application">05 / First application</a><a href="#dashboard">06 / Dashboard field guide</a><a
+        href="#sync">07 / Sync policies</a><a href="#sim">08 / Interactive reconciliation lab</a><a href="#prune">09 /
+        Self-heal and pruning labs</a><a href="#rollback">10 / Rollback and recovery</a><a href="#troubleshoot">11 /
+        Real troubleshooting case</a><a href="#declarative">12 / Declarative Applications</a><a href="#intermediate">13
+        / Next-level concepts</a><a href="#cicd">14 / CI/CD integration</a><a href="#production">15 / Production
+        practices</a><a href="#questions">16 / Interview &amp; revision questions</a><a href="#references">17 / Further
+        reading</a></aside>
+    <main>
+      <div class="hero">
+        <div class="eyebrow">INDEPENDENT DEVOPS LEARNING RESOURCE</div>
+        <h1>Argo CD &amp;<br>GitOps Handbook</h1>
+        <p>From fundamentals to practical Kubernetes delivery. Learn the concepts, explore the dashboard and practise
+          real deployment scenarios.</p>
+        <p>By <strong>Thisanda</strong> · <a href="https://github.com/thixxa/argocd-nginx-demo">GitHub lab ↗</a></p>
+      </div>
+      <p id="empty" hidden>No sections match your search.</p>
+      <section id="intro">
+        <h2>01 / What is Argo CD?</h2>
+        <p>Argo CD is an open-source, declarative GitOps continuous delivery tool for Kubernetes. It continuously
+          compares the desired application configuration in Git with the resources running in a cluster and can
+          synchronise the differences.</p>
+        <div class="cards">
+          <article>
+            <h3>Git</h3>
+            <p>Defines what should run.</p>
+          </article>
+          <article>
+            <h3>Argo CD</h3>
+            <p>Reconciles the desired state.</p>
+          </article>
+          <article>
+            <h3>Kubernetes</h3>
+            <p>Runs the workloads.</p>
+          </article>
+        </div>
+        <p>Argo CD does not compile code, run your CI tests or build container images. It complements CI tools such as
+          GitHub Actions and Jenkins.</p>
+      </section>
+      <section id="gitops">
+        <h2>02 / GitOps fundamentals</h2>
+        <p>GitOps is an operating model for managing systems through declarative, versioned desired state that software
+          agents automatically pull and continuously reconcile.</p>
+        <dl>
+          <dt>Desired state</dt>
+          <dd>The configuration declared in Git.</dd>
+          <dt>Live state</dt>
+          <dd>The resources actually present in Kubernetes.</dd>
+          <dt>Configuration drift</dt>
+          <dd>A difference between desired and live state.</dd>
+          <dt>Reconciliation</dt>
+          <dd>Comparing states and, according to policy, correcting differences.</dd>
+        </dl>
+        <p>Benefits include repeatability, reviewable changes, auditability and reduced manual deployment work. GitOps
+          is a methodology; Argo CD and Flux are tools that implement it.</p>
+      </section>
+      <section id="architecture">
+        <h2>03 / Architecture</h2>
+        <div class="flow">
+          <div>Developer<br><small>Commit manifests</small></div><span aria-hidden="true">→</span>
+          <div>Git repository<br><small>Desired state</small></div><span aria-hidden="true">→</span>
+          <div>Argo CD<br><small>Pull &amp; reconcile</small></div><span aria-hidden="true">→</span>
+          <div>Kubernetes<br><small>Live resources</small></div>
+        </div>
+        <p>Argo CD also reads live state from Kubernetes continuously. The diagram illustrates configuration flow, not
+          the direction of every network request.</p>
+        <dl>
+          <dt>API server</dt>
+          <dd>Web UI, CLI and API access.</dd>
+          <dt>Repository server</dt>
+          <dd>Fetches source content and generates manifests.</dd>
+          <dt>Application controller</dt>
+          <dd>Compares live and desired state and coordinates sync.</dd>
+          <dt>ApplicationSet controller</dt>
+          <dd>Generates Applications from templates and generators.</dd>
+          <dt>Redis</dt>
+          <dd>Caching.</dd>
+          <dt>Dex</dt>
+          <dd>Optional identity integration.</dd>
+          <dt>Notifications controller</dt>
+          <dd>Application event notifications.</dd>
+        </dl>
+      </section>
+      <section id="setup">
+        <h2>04 / Local lab setup</h2>
+        <p>Prerequisites: Linux, Docker, Minikube, kubectl, Git and internet access. These commands target a disposable
+          local lab, not production.</p>
+        <pre><code>minikube start --driver=docker
 kubectl config use-context minikube
 kubectl get nodes
 kubectl create namespace argocd
 kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
-kubectl get pods -n argocd</code></pre><p>Check that the Argo CD Pods are ready. Retrieve the initial password privately and forward the dashboard port:</p><pre><code>kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath=&quot;{.data.password}&quot; | base64 -d; echo
-kubectl port-forward svc/argocd-server -n argocd 8080:443</code></pre><p>Open <a href="https://localhost:8080">localhost:8080</a> and sign in as <code>admin</code>. Keep the terminal open; stopping the forwarding process stops local UI access, not the controllers. Change the initial password and never publish it. The local installation may use a self-signed certificate; use trusted TLS in production.</p></section><section id="application"><h2>05 / First application</h2><p>Store a Deployment and Service in a Git repository under <code>manifests/</code>. Example Deployment:</p><pre><code>apiVersion: apps/v1
+kubectl get pods -n argocd</code></pre>
+        <p>Check that the Argo CD Pods are ready. Retrieve the initial password privately and forward the dashboard
+          port:</p>
+        <pre><code>kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath=&quot;{.data.password}&quot; | base64 -d; echo
+kubectl port-forward svc/argocd-server -n argocd 8080:443</code></pre>
+        <p>Open <a href="https://localhost:8080">localhost:8080</a> and sign in as <code>admin</code>. Keep the terminal
+          open; stopping the forwarding process stops local UI access, not the controllers. Change the initial password
+          and never publish it. The local installation may use a self-signed certificate; use trusted TLS in production.
+        </p>
+      </section>
+      <section id="application">
+        <h2>05 / First application</h2>
+        <p>Store a Deployment and Service in a Git repository under <code>manifests/</code>. Example Deployment:</p>
+        <pre><code>apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nginx-deployment
@@ -24,7 +481,8 @@ spec:
         - name: nginx
           image: nginx:1.28-alpine
           ports:
-            - containerPort: 80</code></pre><pre><code>apiVersion: v1
+            - containerPort: 80</code></pre>
+        <pre><code>apiVersion: v1
 kind: Service
 metadata:
   name: nginx-service
@@ -35,34 +493,174 @@ spec:
   ports:
     - port: 80
       targetPort: 80
-      nodePort: 30080</code></pre><p>In Argo CD, create an Application named <code>nginx-app</code>, project <code>default</code>, source your Git repository, revision <code>main</code>, path <code>manifests</code>, destination <code>https://kubernetes.default.svc</code>, namespace <code>default</code>. Select manual sync, then Sync and Synchronize.</p><pre><code>kubectl get deployments
+      nodePort: 30080</code></pre>
+        <p>In Argo CD, create an Application named <code>nginx-app</code>, project <code>default</code>, source your Git
+          repository, revision <code>main</code>, path <code>manifests</code>, destination
+          <code>https://kubernetes.default.svc</code>, namespace <code>default</code>. Select manual sync, then Sync and
+          Synchronize.</p>
+        <pre><code>kubectl get deployments
 kubectl get pods
-minikube service nginx-service --url</code></pre><p>Open the returned URL to see Nginx. The example image tag is for learning, not a current production security recommendation.</p></section><section id="dashboard"><h2>06 / Dashboard field guide</h2><div class="status"><span>Healthy</span><span>Synced</span><span>Sync OK</span></div><p>Illustrative status indicators: health describes resource condition, sync describes state agreement, and last sync describes the most recent operation. They are independent.</p><dl><dt>Details</dt><dd>Inspect source, destination, project and sync policy.</dd><dt>Diff</dt><dd>Compare desired and live manifests.</dd><dt>Sync</dt><dd>Apply desired configuration.</dd><dt>Sync Status</dt><dd>Inspect resource-level sync information.</dd><dt>History and Rollback</dt><dd>Review previous sync revisions and rollback options.</dd><dt>Refresh / Hard Refresh</dt><dd>Recheck state; hard refresh also invalidates cached target manifests. Auto sync may act on detected differences.</dd><dt>Delete</dt><dd>Remove the Application; cascading deletion can remove its managed resources.</dd></dl><p>The resource tree shows Deployments, ReplicaSets, Pods and Services. Select a resource to inspect manifests, events and, for Pods, logs. Settings contains repositories, clusters and projects.</p><table><thead><tr><th>Health</th><th>Meaning</th></tr></thead><tbody><tr><td>Healthy</td><td>Resource health checks pass</td></tr><tr><td>Progressing</td><td>Resources are becoming ready</td></tr><tr><td>Degraded</td><td>Resource health problems</td></tr><tr><td>Missing</td><td>Expected resource absent</td></tr><tr><td>Suspended / Unknown</td><td>Suspended operation / undetermined health</td></tr></tbody></table><p>Sync statuses: Synced, OutOfSync and Unknown. A bad image can be <strong>Synced but not Healthy</strong>.</p></section><section id="sync"><h2>07 / Sync policies</h2><p>Manual sync requires an explicit operation. Automated sync applies detected desired-state changes. Self-heal corrects live-state drift; prune removes managed resources absent from Git.</p><pre><code>syncPolicy:
+minikube service nginx-service --url</code></pre>
+        <p>Open the returned URL to see Nginx. The example image tag is for learning, not a current production security
+          recommendation.</p>
+      </section>
+      <section id="dashboard">
+        <h2>06 / Dashboard field guide</h2>
+        <div class="status"><span>Healthy</span><span>Synced</span><span>Sync OK</span></div>
+        <p>Illustrative status indicators: health describes resource condition, sync describes state agreement, and last
+          sync describes the most recent operation. They are independent.</p>
+        <dl>
+          <dt>Details</dt>
+          <dd>Inspect source, destination, project and sync policy.</dd>
+          <dt>Diff</dt>
+          <dd>Compare desired and live manifests.</dd>
+          <dt>Sync</dt>
+          <dd>Apply desired configuration.</dd>
+          <dt>Sync Status</dt>
+          <dd>Inspect resource-level sync information.</dd>
+          <dt>History and Rollback</dt>
+          <dd>Review previous sync revisions and rollback options.</dd>
+          <dt>Refresh / Hard Refresh</dt>
+          <dd>Recheck state; hard refresh also invalidates cached target manifests. Auto sync may act on detected
+            differences.</dd>
+          <dt>Delete</dt>
+          <dd>Remove the Application; cascading deletion can remove its managed resources.</dd>
+        </dl>
+        <p>The resource tree shows Deployments, ReplicaSets, Pods and Services. Select a resource to inspect manifests,
+          events and, for Pods, logs. Settings contains repositories, clusters and projects.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Health</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Healthy</td>
+              <td>Resource health checks pass</td>
+            </tr>
+            <tr>
+              <td>Progressing</td>
+              <td>Resources are becoming ready</td>
+            </tr>
+            <tr>
+              <td>Degraded</td>
+              <td>Resource health problems</td>
+            </tr>
+            <tr>
+              <td>Missing</td>
+              <td>Expected resource absent</td>
+            </tr>
+            <tr>
+              <td>Suspended / Unknown</td>
+              <td>Suspended operation / undetermined health</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Sync statuses: Synced, OutOfSync and Unknown. A bad image can be <strong>Synced but not Healthy</strong>.</p>
+      </section>
+      <section id="sync">
+        <h2>07 / Sync policies</h2>
+        <p>Manual sync requires an explicit operation. Automated sync applies detected desired-state changes. Self-heal
+          corrects live-state drift; prune removes managed resources absent from Git.</p>
+        <pre><code>syncPolicy:
   automated:
     enabled: true
     selfHeal: true
     prune: true
-    allowEmpty: false</code></pre><p>Place this under an Application’s <code>spec</code>. Keep <code>allowEmpty</code> false unless deliberately allowing deletion of all managed resources. Review pruning, Force and Replace options carefully because they may cause deletion or downtime.</p><div class="note">Argo CD checks Git periodically; Refresh can request an immediate comparison. Webhooks can help trigger checks promptly.</div><p>In the lab, changing replicas from 2 to 4 in Git and pushing the commit caused two new Pods to appear without manual sync.</p></section><section id="sim"><h2>08 / Interactive reconciliation lab</h2><p>Explore a simplified model. Change desired replicas, simulate a manual live change, and observe how reconciliation responds. This is a local teaching simulation, not a real cluster.</p><div class="lab"><label>Git desired replicas <input id="desired" type="number" min="0" max="20" value="4"></label><label><input id="auto" type="checkbox" checked> Auto sync</label><label><input id="heal" type="checkbox" checked> Self-heal</label><div class="actions"><button id="commit">Commit desired state</button><button id="drift">Scale live to 1</button><button id="manual">Manual sync</button><button id="reset">Reset</button></div><div class="cards"><article>Git desired <strong id="gd">4</strong></article><article>Live replicas <strong id="lv">4</strong></article><article>Sync <strong id="st">Synced</strong></article></div><p id="result" aria-live="polite">Both states match.</p></div></section><section id="prune"><h2>09 / Self-heal and pruning labs</h2><h3>Self-heal</h3><p>With Git declaring four replicas and self-heal enabled, deliberately scale the lab Deployment down:</p><pre><code>kubectl scale deployment nginx-deployment --replicas=1
-kubectl get deployments -w</code></pre><p>Argo CD should restore four replicas. Kubernetes restarting containers is a separate mechanism.</p><h3>Pruning</h3><p>Enable automated pruning, commit a temporary ConfigMap under the managed path, verify it exists, then remove the file in Git and push. Do not manually delete the resource.</p><pre><code>apiVersion: v1
+    allowEmpty: false</code></pre>
+        <p>Place this under an Application’s <code>spec</code>. Keep <code>allowEmpty</code> false unless deliberately
+          allowing deletion of all managed resources. Review pruning, Force and Replace options carefully because they
+          may cause deletion or downtime.</p>
+        <div class="note">Argo CD checks Git periodically; Refresh can request an immediate comparison. Webhooks can
+          help trigger checks promptly.</div>
+        <p>In the lab, changing replicas from 2 to 4 in Git and pushing the commit caused two new Pods to appear without
+          manual sync.</p>
+      </section>
+      <section id="sim">
+        <h2>08 / Interactive reconciliation lab</h2>
+        <p>Explore a simplified model. Change desired replicas, simulate a manual live change, and observe how
+          reconciliation responds. This is a local teaching simulation, not a real cluster.</p>
+        <div class="lab"><label>Git desired replicas <input id="desired" type="number" min="0" max="20"
+              value="4"></label><label><input id="auto" type="checkbox" checked> Auto sync</label><label><input
+              id="heal" type="checkbox" checked> Self-heal</label>
+          <div class="actions"><button id="commit">Commit desired state</button><button id="drift">Scale live to
+              1</button><button id="manual">Manual sync</button><button id="reset">Reset</button></div>
+          <div class="cards">
+            <article>Git desired <strong id="gd">4</strong></article>
+            <article>Live replicas <strong id="lv">4</strong></article>
+            <article>Sync <strong id="st">Synced</strong></article>
+          </div>
+          <p id="result" aria-live="polite">Both states match.</p>
+        </div>
+      </section>
+      <section id="prune">
+        <h2>09 / Self-heal and pruning labs</h2>
+        <h3>Self-heal</h3>
+        <p>With Git declaring four replicas and self-heal enabled, deliberately scale the lab Deployment down:</p>
+        <pre><code>kubectl scale deployment nginx-deployment --replicas=1
+kubectl get deployments -w</code></pre>
+        <p>Argo CD should restore four replicas. Kubernetes restarting containers is a separate mechanism.</p>
+        <h3>Pruning</h3>
+        <p>Enable automated pruning, commit a temporary ConfigMap under the managed path, verify it exists, then remove
+          the file in Git and push. Do not manually delete the resource.</p>
+        <pre><code>apiVersion: v1
 kind: ConfigMap
 metadata:
   name: nginx-demo-config
 data:
-  ENVIRONMENT: development</code></pre><pre><code>kubectl get configmap nginx-demo-config
+  ENVIRONMENT: development</code></pre>
+        <pre><code>kubectl get configmap nginx-demo-config
 git rm manifests/configmap.yaml
 git commit -m &quot;Remove demo ConfigMap&quot;
-git push</code></pre><p>After reconciliation, the ConfigMap should be absent. Avoid testing pruning against critical data.</p></section><section id="rollback"><h2>10 / Rollback and recovery</h2><p>In a local lab, commit an intentionally nonexistent image tag such as <code>nginx:invalid-version-demo</code>. Auto sync applies the manifest, but the new Pods cannot pull the image. A rolling update may retain older healthy Pods.</p><pre><code>kubectl get pods
+git push</code></pre>
+        <p>After reconciliation, the ConfigMap should be absent. Avoid testing pruning against critical data.</p>
+      </section>
+      <section id="rollback">
+        <h2>10 / Rollback and recovery</h2>
+        <p>In a local lab, commit an intentionally nonexistent image tag such as
+          <code>nginx:invalid-version-demo</code>. Auto sync applies the manifest, but the new Pods cannot pull the
+          image. A rolling update may retain older healthy Pods.</p>
+        <pre><code>kubectl get pods
 kubectl describe pod &lt;failed-pod-name&gt;
-git log --oneline -5</code></pre><p>Revert the specific faulty commit and push:</p><pre><code>git revert &lt;faulty-commit-hash&gt;
-git push</code></pre><p>After Argo CD detects the revert, verify the restored image and rollout:</p><pre><code>kubectl get deployment nginx-deployment -o jsonpath=&quot;{.spec.template.spec.containers[0].image}&quot;
+git log --oneline -5</code></pre>
+        <p>Revert the specific faulty commit and push:</p>
+        <pre><code>git revert &lt;faulty-commit-hash&gt;
+git push</code></pre>
+        <p>After Argo CD detects the revert, verify the restored image and rollout:</p>
+        <pre><code>kubectl get deployment nginx-deployment -o jsonpath=&quot;{.spec.template.spec.containers[0].image}&quot;
 kubectl rollout status deployment/nginx-deployment
-kubectl get deployments</code></pre><p>Git revert preserves history and desired state. Direct Argo CD history rollback is unavailable while automated sync is enabled. A rollback does not undo database migrations or all external side effects.</p></section><section id="troubleshoot"><h2>11 / Real troubleshooting case</h2><p>During my Nginx lab, Ubuntu and the Minikube node reached GitHub, but the repository Pod resolved <code>github.com.CC</code> and received a TLS certificate for an unrelated domain. The Pod had an extra DNS search suffix and <code>ndots:5</code>.</p><pre><code>kubectl exec -n argocd deployment/argocd-repo-server -- getent hosts github.com
+kubectl get deployments</code></pre>
+        <p>Git revert preserves history and desired state. Direct Argo CD history rollback is unavailable while
+          automated sync is enabled. A rollback does not undo database migrations or all external side effects.</p>
+      </section>
+      <section id="troubleshoot">
+        <h2>11 / Real troubleshooting case</h2>
+        <p>During my Nginx lab, Ubuntu and the Minikube node reached GitHub, but the repository Pod resolved
+          <code>github.com.CC</code> and received a TLS certificate for an unrelated domain. The Pod had an extra DNS
+          search suffix and <code>ndots:5</code>.</p>
+        <pre><code>kubectl exec -n argocd deployment/argocd-repo-server -- getent hosts github.com
 kubectl exec -n argocd deployment/argocd-repo-server -- getent hosts github.com.
-kubectl exec -n argocd deployment/argocd-repo-server -- cat /etc/resolv.conf</code></pre><p>The trailing dot requests an absolute DNS name. In this specific lab, setting <code>ndots:1</code> in the repository server Deployment under <code>spec.template.spec</code> corrected lookup priority.</p><pre><code>dnsPolicy: ClusterFirst
+kubectl exec -n argocd deployment/argocd-repo-server -- cat /etc/resolv.conf</code></pre>
+        <p>The trailing dot requests an absolute DNS name. In this specific lab, setting <code>ndots:1</code> in the
+          repository server Deployment under <code>spec.template.spec</code> corrected lookup priority.</p>
+        <pre><code>dnsPolicy: ClusterFirst
 dnsConfig:
   options:
     - name: ndots
-      value: &quot;1&quot;</code></pre><p>After rollout, DNS and Git repository access succeeded with TLS verification intact. This is a targeted workaround, not a universal DNS fix; investigate the origin of the unwanted suffix. Never bypass TLS to fix a hostname mismatch.</p><p>For other failures, check application health, sync status, revision, resource events, Pod logs and repository connectivity. If Minikube is stopped after a reboot, restart the existing cluster rather than deleting it.</p></section><section id="declarative"><h2>12 / Declarative Applications</h2><p>An Application is a Kubernetes custom resource. AppProject defines permitted sources, destinations and resource boundaries. ApplicationSet generates Applications using templates.</p><pre><code>apiVersion: argoproj.io/v1alpha1
+      value: &quot;1&quot;</code></pre>
+        <p>After rollout, DNS and Git repository access succeeded with TLS verification intact. This is a targeted
+          workaround, not a universal DNS fix; investigate the origin of the unwanted suffix. Never bypass TLS to fix a
+          hostname mismatch.</p>
+        <p>For other failures, check application health, sync status, revision, resource events, Pod logs and repository
+          connectivity. If Minikube is stopped after a reboot, restart the existing cluster rather than deleting it.</p>
+      </section>
+      <section id="declarative">
+        <h2>12 / Declarative Applications</h2>
+        <p>An Application is a Kubernetes custom resource. AppProject defines permitted sources, destinations and
+          resource boundaries. ApplicationSet generates Applications using templates.</p>
+        <pre><code>apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: nginx-app
@@ -80,6 +678,100 @@ spec:
     automated:
       enabled: true
       selfHeal: true
-      prune: false</code></pre><p>Replace the example repository before use. Do not create a duplicate Application if one already exists.</p></section><section id="intermediate"><h2>13 / Next-level concepts</h2><dl><dt>Helm</dt><dd>Template Kubernetes resources using charts and values; Argo CD renders Helm templates and manages the resulting resources.</dd><dt>Kustomize</dt><dd>Use bases and environment-specific overlays.</dd><dt>ApplicationSets</dt><dd>Generate apps for clusters, environments or Git directories.</dd><dt>App of Apps</dt><dd>A parent Application manages child Application definitions.</dd><dt>Sync waves</dt><dd>Order resources using the annotation <code>argocd.argoproj.io/sync-wave</code>; lower waves run first within a phase.</dd><dt>Hooks</dt><dd>PreSync, Sync, PostSync and SyncFail support deployment tasks, smoke tests and failure handling.</dd><dt>Multi-cluster</dt><dd>Deploy to registered destination clusters with controlled permissions.</dd></dl><p>These are further study topics rather than claims that every feature has been implemented in my lab.</p></section><section id="cicd"><h2>14 / CI/CD integration</h2><ol><li>Developer pushes application code.</li><li>CI builds and tests the application.</li><li>CI publishes a container image.</li><li>A reviewed GitOps configuration change references the new image.</li><li>Argo CD reconciles Kubernetes.</li></ol><p>Argo CD does not automatically update image tags merely because an image was pushed. A CI workflow or a separate tool such as Argo CD Image Updater can update the desired configuration.</p></section><section id="production"><h2>15 / Production practices</h2><ul><li>Use protected branches, reviewed pull requests and appropriate promotion policies.</li><li>Use least-privilege RBAC, SSO and restricted AppProjects.</li><li>Keep credentials out of plaintext Git; integrate suitable secret management.</li><li>Use trusted TLS and secure dashboard access.</li><li>Pin tested versions and immutable image digests where practical.</li><li>Review destructive sync options and protect critical storage.</li><li>Monitor sync failures, health and controller metrics; configure notifications.</li><li>Plan high availability, backups and tested recovery.</li></ul><p>Advanced study: sync windows, resource tracking, diff customisation, multi-cluster operations, Prometheus monitoring, and progressive delivery with the separate Argo Rollouts project.</p></section><section id="questions"><h2>16 / Interview &amp; revision questions</h2><details><summary>What is the difference between GitOps and Argo CD?</summary><p>GitOps is an operational methodology; Argo CD is a tool that implements GitOps delivery for Kubernetes.</p></details><details><summary>Can an application be Synced and Degraded?</summary><p>Yes. The cluster can match Git while the declared workload is unhealthy.</p></details><details><summary>What is the difference between self-heal and prune?</summary><p>Self-heal corrects live configuration drift. Prune deletes managed resources no longer declared in Git.</p></details><details><summary>How do you recover from a bad Git deployment?</summary><p>Revert the faulty configuration commit, push and verify reconciliation and workload health.</p></details><details><summary>Does the dashboard need to stay open?</summary><p>No. The controllers operate independently of the browser and local port forwarding.</p></details></section><section id="references"><h2>17 / Further reading</h2><ul><li><a href="https://argo-cd.readthedocs.io/en/stable/">Official Argo CD documentation</a></li><li><a href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/">Automated sync policy</a></li><li><a href="https://opengitops.dev/">OpenGitOps principles</a></li><li><a href="https://kubernetes.io/docs/">Kubernetes documentation</a></li><li><a href="https://minikube.sigs.k8s.io/docs/">Minikube documentation</a></li><li><a href="https://github.com/thixxa/argocd-nginx-demo">My Nginx GitOps lab on GitHub</a></li></ul><p>This independent learning handbook is not official Argo Project documentation. Check the official docs for version-specific behaviour.</p></section><footer>Built for the DevOps learning community. Git defines. Argo CD reconciles. Kubernetes runs.</footer></main></div><script>
-const $=id=>document.getElementById(id);const theme=$('theme');theme.addEventListener('click',()=>{let light=document.body.classList.toggle('light');theme.textContent=light?'Dark mode':'Light mode'});const sections=[...document.querySelectorAll('main section')];$('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase().trim();let count=0;sections.forEach(s=>{s.hidden=!s.textContent.toLowerCase().includes(q);if(!s.hidden)count++;const a=document.querySelector('aside a[href="#'+s.id+'"]');a.hidden=s.hidden});$('empty').hidden=count!==0});window.addEventListener('scroll',()=>{let max=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'});document.querySelectorAll('pre').forEach(pre=>{let b=document.createElement('button');b.type='button';b.textContent='Copy';b.addEventListener('click',async()=>{let text=pre.querySelector('code').textContent;try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch(e){let r=document.createRange();r.selectNodeContents(pre.querySelector('code'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected — press Ctrl+C'}setTimeout(()=>b.textContent='Copy',2000)});pre.prepend(b)});let git=4,live=4;function render(msg){$('gd').textContent=git;$('lv').textContent=live;$('st').textContent=git===live?'Synced':'OutOfSync';$('result').textContent=msg}function read(){let n=Number($('desired').value);if($('desired').value.trim()===''||!Number.isFinite(n))return null;return Math.min(20,Math.max(0,Math.trunc(n)))}$('commit').addEventListener('click',()=>{let n=read();if(n===null){render('Enter a replica count from 0 to 20.');return} $('desired').value=n;let changed=git!==n;git=n;if($('auto').checked&&changed){live=git;render('New Git revision automatically reconciled.')}else render('Desired state recorded. Manual sync may be needed.')});$('drift').addEventListener('click',()=>{live=1;if($('auto').checked&&$('heal').checked){live=git;render('Drift detected; self-heal restored the desired replicas.')}else render('Live replicas changed outside Git.')});$('manual').addEventListener('click',()=>{live=git;render('Manual sync applied the desired state.')});$('reset').addEventListener('click',()=>{git=live=4;$('desired').value=4;$('auto').checked=$('heal').checked=true;render('Both states match.')});
-</script></body></html>
+      prune: false</code></pre>
+        <p>Replace the example repository before use. Do not create a duplicate Application if one already exists.</p>
+      </section>
+      <section id="intermediate">
+        <h2>13 / Next-level concepts</h2>
+        <dl>
+          <dt>Helm</dt>
+          <dd>Template Kubernetes resources using charts and values; Argo CD renders Helm templates and manages the
+            resulting resources.</dd>
+          <dt>Kustomize</dt>
+          <dd>Use bases and environment-specific overlays.</dd>
+          <dt>ApplicationSets</dt>
+          <dd>Generate apps for clusters, environments or Git directories.</dd>
+          <dt>App of Apps</dt>
+          <dd>A parent Application manages child Application definitions.</dd>
+          <dt>Sync waves</dt>
+          <dd>Order resources using the annotation <code>argocd.argoproj.io/sync-wave</code>; lower waves run first
+            within a phase.</dd>
+          <dt>Hooks</dt>
+          <dd>PreSync, Sync, PostSync and SyncFail support deployment tasks, smoke tests and failure handling.</dd>
+          <dt>Multi-cluster</dt>
+          <dd>Deploy to registered destination clusters with controlled permissions.</dd>
+        </dl>
+        <p>These are further study topics rather than claims that every feature has been implemented in my lab.</p>
+      </section>
+      <section id="cicd">
+        <h2>14 / CI/CD integration</h2>
+        <ol>
+          <li>Developer pushes application code.</li>
+          <li>CI builds and tests the application.</li>
+          <li>CI publishes a container image.</li>
+          <li>A reviewed GitOps configuration change references the new image.</li>
+          <li>Argo CD reconciles Kubernetes.</li>
+        </ol>
+        <p>Argo CD does not automatically update image tags merely because an image was pushed. A CI workflow or a
+          separate tool such as Argo CD Image Updater can update the desired configuration.</p>
+      </section>
+      <section id="production">
+        <h2>15 / Production practices</h2>
+        <ul>
+          <li>Use protected branches, reviewed pull requests and appropriate promotion policies.</li>
+          <li>Use least-privilege RBAC, SSO and restricted AppProjects.</li>
+          <li>Keep credentials out of plaintext Git; integrate suitable secret management.</li>
+          <li>Use trusted TLS and secure dashboard access.</li>
+          <li>Pin tested versions and immutable image digests where practical.</li>
+          <li>Review destructive sync options and protect critical storage.</li>
+          <li>Monitor sync failures, health and controller metrics; configure notifications.</li>
+          <li>Plan high availability, backups and tested recovery.</li>
+        </ul>
+        <p>Advanced study: sync windows, resource tracking, diff customisation, multi-cluster operations, Prometheus
+          monitoring, and progressive delivery with the separate Argo Rollouts project.</p>
+      </section>
+      <section id="questions">
+        <h2>16 / Interview &amp; revision questions</h2>
+        <details>
+          <summary>What is the difference between GitOps and Argo CD?</summary>
+          <p>GitOps is an operational methodology; Argo CD is a tool that implements GitOps delivery for Kubernetes.</p>
+        </details>
+        <details>
+          <summary>Can an application be Synced and Degraded?</summary>
+          <p>Yes. The cluster can match Git while the declared workload is unhealthy.</p>
+        </details>
+        <details>
+          <summary>What is the difference between self-heal and prune?</summary>
+          <p>Self-heal corrects live configuration drift. Prune deletes managed resources no longer declared in Git.</p>
+        </details>
+        <details>
+          <summary>How do you recover from a bad Git deployment?</summary>
+          <p>Revert the faulty configuration commit, push and verify reconciliation and workload health.</p>
+        </details>
+        <details>
+          <summary>Does the dashboard need to stay open?</summary>
+          <p>No. The controllers operate independently of the browser and local port forwarding.</p>
+        </details>
+      </section>
+      <section id="references">
+        <h2>17 / Further reading</h2>
+        <ul>
+          <li><a href="https://argo-cd.readthedocs.io/en/stable/">Official Argo CD documentation</a></li>
+          <li><a href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/">Automated sync policy</a></li>
+          <li><a href="https://opengitops.dev/">OpenGitOps principles</a></li>
+          <li><a href="https://kubernetes.io/docs/">Kubernetes documentation</a></li>
+          <li><a href="https://minikube.sigs.k8s.io/docs/">Minikube documentation</a></li>
+          <li><a href="https://github.com/thixxa/argocd-nginx-demo">My Nginx GitOps lab on GitHub</a></li>
+        </ul>
+        <p>This independent learning handbook is not official Argo Project documentation. Check the official docs for
+          version-specific behaviour.</p>
+      </section>
+      <footer>Built for the DevOps learning community. Git defines. Argo CD reconciles. Kubernetes runs.</footer>
+    </main>
+  </div>
+  <script>
+    const $ = id => document.getElementById(id); const theme = $('theme'); theme.addEventListener('click', () => { let light = document.body.classList.toggle('light'); theme.textContent = light ? 'Dark mode' : 'Light mode' }); const sections = [...document.querySelectorAll('main section')]; $('search').addEventListener('input', e => { let q = e.target.value.toLowerCase().trim(); let count = 0; sections.forEach(s => { s.hidden = !s.textContent.toLowerCase().includes(q); if (!s.hidden) count++; const a = document.querySelector('aside a[href="#' + s.id + '"]'); a.hidden = s.hidden }); $('empty').hidden = count !== 0 }); window.addEventListener('scroll', () => { let max = document.documentElement.scrollHeight - innerHeight; $('progress').style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%' }); document.querySelectorAll('pre').forEach(pre => { let b = document.createElement('button'); b.type = 'button'; b.textContent = 'Copy'; b.addEventListener('click', async () => { let text = pre.querySelector('code').textContent; try { await navigator.clipboard.writeText(text); b.textContent = 'Copied' } catch (e) { let r = document.createRange(); r.selectNodeContents(pre.querySelector('code')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected — press Ctrl+C' } setTimeout(() => b.textContent = 'Copy', 2000) }); pre.prepend(b) }); let git = 4, live = 4; function render(msg) { $('gd').textContent = git; $('lv').textContent = live; $('st').textContent = git === live ? 'Synced' : 'OutOfSync'; $('result').textContent = msg } function read() { let n = Number($('desired').value); if ($('desired').value.trim() === '' || !Number.isFinite(n)) return null; return Math.min(20, Math.max(0, Math.trunc(n))) } $('commit').addEventListener('click', () => { let n = read(); if (n === null) { render('Enter a replica count from 0 to 20.'); return } $('desired').value = n; let changed = git !== n; git = n; if ($('auto').checked && changed) { live = git; render('New Git revision automatically reconciled.') } else render('Desired state recorded. Manual sync may be needed.') }); $('drift').addEventListener('click', () => { live = 1; if ($('auto').checked && $('heal').checked) { live = git; render('Drift detected; self-heal restored the desired replicas.') } else render('Live replicas changed outside Git.') }); $('manual').addEventListener('click', () => { live = git; render('Manual sync applied the desired state.') }); $('reset').addEventListener('click', () => { git = live = 4; $('desired').value = 4; $('auto').checked = $('heal').checked = true; render('Both states match.') });
+  </script>
+</body>
+
+</html>
