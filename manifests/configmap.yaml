@@ -1,8 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: nginx-demo-config
-data:
-  COMPANY_NAME: "WEBZ"
-  ENVIRONMENT: "development"
-  MANAGED_BY: "ArgoCD"
